@@ -1,0 +1,14 @@
+# Netlify (free plan) build settings for the Global Christian Church site.
+# Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY under Site configuration > Environment variables
+# to switch forms, accounts and the Control Center from demonstration mode to your live database.
+[build]
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
